@@ -13,7 +13,7 @@ Total.js is a global/singleton framework, not Express or Nest. Read the cookbook
 
 - [1. Architecture and principles](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/01-architecture.md): the global/singleton model, require() policy, where each kind of code goes
 - [2. Project structure](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/02-project-structure.md): directories, load order, which shape for which project
-- [3. Running, debug and release](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/03-running.md): index.js, debug and release mode, .gitignore
+- [3. Running, debug and release](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/03-running.md): index.js, debug and release mode, the one-off runtime.js script, .gitignore
 - [4. Configuration](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/04-configuration.md): the config file, CONF, typed keys, environment variables
 - [5. Coding style](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/05-coding-style.md): formatting, naming, comments, error messages
 - [6. Globals](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/06-globals.md): every global: UID, GUID, HASH, NOW, CACHE, BLOCKED, ENCRYPTREQ, MAIL

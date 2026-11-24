@@ -59,7 +59,7 @@ The whole cookbook in one file is `COOKBOOK.md` in the repository root (generate
 | Task | Read |
 |---|---|
 | Starting a project, deciding where code goes | [01-architecture](references/01-architecture.md), [02-project-structure](references/02-project-structure.md), [28-checklist](references/28-checklist.md) |
-| `index.js`, debug/release, ports, what restarts after a change | [03-running](references/03-running.md) |
+| `index.js`, debug/release, ports, what restarts after a change, running one-off code in a live app (`runtime.js`) | [03-running](references/03-running.md) |
 | `config`, `CONF`, environment variables | [04-configuration](references/04-configuration.md) |
 | Formatting and naming | [05-coding-style](references/05-coding-style.md) |
 | Which global does what (`UID`, `NOW`, `CACHE`, `BLOCKED`, `MAIL`…) | [06-globals](references/06-globals.md) |

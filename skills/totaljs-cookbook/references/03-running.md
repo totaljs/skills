@@ -49,6 +49,36 @@ until [ "$(grep -c '/actions/items.js' logs/debug.log)" -gt "$count" ]; do sleep
 until curl -s -o /dev/null http://localhost:8000/; do sleep 2; done
 ```
 
+### Running code in a live application: `runtime.js`
+
+A file `runtime.js` saved in the root of the application (next to `index.js`) is **run once inside the running process, without a restart**. The framework looks for it every 5 seconds, deletes it and evaluates its content as server-side code. It needs `total5` 0.0.20 or newer and works in debug and release mode.
+
+Use it for one-off work on a live application: to look at what is in memory (`MAIN`, `REPO`), to call an action, to refresh loaded data or to repair a value. A restart would empty `MAIN` and `CACHE`; this script doesn't.
+
+```js
+// runtime.js: runs once in the running application, then the file is gone
+var output = {};
+output.products = MAIN.products ? MAIN.products.length : 0;
+output.version = CONF.version;
+
+ACTION('Items|refresh').callback(function(err, response) {
+	output.refresh = err ? err.toString() : response;
+
+	// The script returns nothing, so the result is written to a file (or to the log with console.log)
+	Total.Fs.writeFile(PATH.root('runtime.json'), JSON.stringify(output, null, '\t'), NOOP);
+});
+```
+
+- **It runs once.** The file is deleted before the code runs. To run the code again, save the file again. In a cluster only one process takes it.
+- **Wait for it.** The file is picked up within about 5 seconds, and a file changed less than a second ago is left for the next check (it may still be being written). The file disappearing means the code started; then read the output.
+- **The content is the body of a function.** All globals are there (`CONF`, `MAIN`, `DATA`, `ACTION`, `FUNC`, `MODS`…) and so is `require` for Node.js built-ins. A relative `require('./file')` is resolved against the framework, not the project, so build paths with `PATH.root()`. There is no top-level `await`: use callbacks, `.then()` or wrap the code in `(async function() { … })();`.
+- **Nothing is returned.** Write the result to a file or to the log. A thrown error is reported through `Total.error()` and the application keeps running; an error inside a callback or a promise is yours to catch.
+- **Nothing is undone.** Whatever the script changes in memory stays until the next restart, and what it writes to the database stays for good.
+- The debug watcher ignores `.js` files in the root, so saving `runtime.js` does not restart the application.
+- `$script : maintenance.js` in `config` changes the filename (relative to the root). An empty value turns the feature off ([section 25](25-security.md)).
+
+`runtime.js` is not a place for application code. Anything that should survive a restart belongs in `definitions/`, `modules/`, `actions/` or a plugin.
+
 > **Gotcha:** don't start Total.js via `node -e "require('total5'); Total.run()"`. The `flow-flowstream.js` module reads `process.argv[1]`, which doesn't exist with `-e`, and the app crashes. Always run a file.
 
 Recommended `.gitignore`:
@@ -57,6 +87,7 @@ Recommended `.gitignore`:
 index.js.json
 index.js.map
 index.pid
+runtime.js
 tmp/
 public/download/
 ```

@@ -43,4 +43,5 @@ Remote content (e.g. documentation pulled from a repository) is loaded at startu
 - **Output:** `FUNC.user_safe()` strips password hashes, reset tokens and secrets; never return raw rows of `tbl_user`.
 - **Passwords:** hashed with a salt from `CONF`; tokens are opaque (`ENCRYPTREQ`).
 - **Secrets:** in `config` / `(env)` keys, never in code or in responses.
+- **Runtime script:** whoever can write a file `runtime.js` into the root of the application runs code in it ([section 3](03-running.md)). Keep the root writable only for the deploy user, never store uploads there, and turn the feature off with an empty `$script` in `config` where it isn't used.
 - **Errors:** user-facing errors are localized messages (`@(…)`); details go to the log (`Total.error(err, 'label')`), not to the client.
