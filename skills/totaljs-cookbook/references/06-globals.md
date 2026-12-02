@@ -25,6 +25,7 @@ These names exist after `require('total5')`. Never import them.
 | `CORS` | CORS origins — call once |
 | `AUTH` | The authorization delegate ([section 11](11-auth.md)) |
 | `NEWACTION` / `NEWSCHEMA` / `ACTION` | Declare and call actions ([section 8](08-actions.md)) |
+| `User` | Class for a temporary identity made in code: `ACTION(…).user(new User({ id: 'ai', name: 'AI', sa: true }))` calls a protected action without a request ([section 8](08-actions.md)) |
 | `MIDDLEWARE` | Named middleware (rare) |
 | `UNAUTHORIZED` | Permission check used by the action option `permissions` |
 | `BLOCKED` | Simple IP rate limit |

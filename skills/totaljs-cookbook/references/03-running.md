@@ -61,7 +61,10 @@ var output = {};
 output.products = MAIN.products ? MAIN.products.length : 0;
 output.version = CONF.version;
 
-ACTION('Items|refresh').callback(function(err, response) {
+// The script has no session: a protected action needs an identity, otherwise it answers 401
+var ai = new User({ id: 'ai', name: 'AI', sa: true });
+
+ACTION('Items|refresh').user(ai).callback(function(err, response) {
 	output.refresh = err ? err.toString() : response;
 
 	// The script returns nothing, so the result is written to a file (or to the log with console.log)
@@ -72,6 +75,7 @@ ACTION('Items|refresh').callback(function(err, response) {
 - **It runs once.** The file is deleted before the code runs. To run the code again, save the file again. In a cluster only one process takes it.
 - **Wait for it.** The file is picked up within about 5 seconds, and a file changed less than a second ago is left for the next check (it may still be being written). The file disappearing means the code started; then read the output.
 - **The content is the body of a function.** All globals are there (`CONF`, `MAIN`, `DATA`, `ACTION`, `FUNC`, `MODS`…) and so is `require` for Node.js built-ins. A relative `require('./file')` is resolved against the framework, not the project, so build paths with `PATH.root()`. There is no top-level `await`: use callbacks, `.then()` or wrap the code in `(async function() { … })();`.
+- **A protected action needs an identity.** An action with `user`, `sa` or `permissions` fails with `401` when it is called without a session. Pass one with `.user(new User({ id: 'ai', name: 'AI', sa: true }))` ([section 8](08-actions.md), "Calling a protected action without a request").
 - **Nothing is returned.** Write the result to a file or to the log. A thrown error is reported through `Total.error()` and the application keeps running; an error inside a callback or a promise is yours to catch.
 - **Nothing is undone.** Whatever the script changes in memory stays until the next restart, and what it writes to the database stays for good.
 - The debug watcher ignores `.js` files in the root, so saving `runtime.js` does not restart the application.

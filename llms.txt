@@ -18,7 +18,7 @@ Total.js is a global/singleton framework, not Express or Nest. Read the cookbook
 - [5. Coding style](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/05-coding-style.md): formatting, naming, comments, error messages
 - [6. Globals](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/06-globals.md): every global: UID, GUID, HASH, NOW, CACHE, BLOCKED, ENCRYPTREQ, MAIL
 - [7. Sharing code: modules, definitions, FUNC and MAIN](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/07-sharing-code.md): modules (MODS), definitions, FUNC, MAIN
-- [8. Actions: NEWACTION and NEWSCHEMA](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/08-actions.md): NEWACTION, NEWSCHEMA, options, data schema types, the action $, ACTION()
+- [8. Actions: NEWACTION and NEWSCHEMA](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/08-actions.md): NEWACTION, NEWSCHEMA, options, data schema types, the action $, ACTION(), the User class for calling protected actions from code
 - [9. Controllers and routing](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/09-controllers-routing.md): ROUTE(), controller responses, auth flags, API routing, route flags, CORS
 - [10. Plugins](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/10-plugins.md): plugin structure, index.js exports, rules
 - [11. Authentication and authorization](https://raw.githubusercontent.com/totaljs/skills/main/skills/totaljs-cookbook/references/11-auth.md): AUTH(), tokens, sessions, login, permissions

@@ -32,6 +32,7 @@ The whole cookbook in one file is `COOKBOOK.md` in the repository root (generate
 - JSON APIs go through one gateway: `ROUTE('+API /api/  +orders_create  --> Orders/create')`. The sign before the method is auth (`+` authorized, `-` unauthorized). The sign before the schema string is the payload (`+` with data, `-` without data, `%` partial).
 - Flags, size and timeout are written inside the route string: `ROUTE('+POST /upload/ @upload <10MB', upload)`. The Total.js 4 form with an array of flags does not work.
 - One `AUTH()` delegate in `definitions/auth.js`. Tokens are `ENCRYPTREQ` / `DECRYPTREQ`, not JWT. Identity comes from `$.user`, never from the payload.
+- Code without a request (a `runtime.js` script, a cron job) calls a protected action with a temporary identity: `ACTION('Orders/remove').user(new User({ id: 'ai', name: 'AI', sa: true }))`. Without `.user()` the action answers `401`.
 - One `CORS()` call for the app.
 
 **Data**
@@ -64,7 +65,7 @@ The whole cookbook in one file is `COOKBOOK.md` in the repository root (generate
 | Formatting and naming | [05-coding-style](references/05-coding-style.md) |
 | Which global does what (`UID`, `NOW`, `CACHE`, `BLOCKED`, `MAIL`…) | [06-globals](references/06-globals.md) |
 | Modules, definitions, `FUNC`, `MAIN`, `MODS` | [07-sharing-code](references/07-sharing-code.md) |
-| `NEWACTION`, `NEWSCHEMA`, input schemas, `ACTION()` | [08-actions](references/08-actions.md) |
+| `NEWACTION`, `NEWSCHEMA`, input schemas, `ACTION()`, calling a protected action from code (`new User()`) | [08-actions](references/08-actions.md) |
 | `ROUTE()`, controllers, responses, API routing, CORS | [09-controllers-routing](references/09-controllers-routing.md) |
 | Creating a feature / plugin | [10-plugins](references/10-plugins.md) |
 | Login, sessions, tokens, permissions | [11-auth](references/11-auth.md) |

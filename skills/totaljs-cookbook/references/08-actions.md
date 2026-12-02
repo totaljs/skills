@@ -181,9 +181,36 @@ ACTION('Items|refresh').callback(ERROR('Source offline'));
 
 The id is the schema name plus the action (`Orders/create`) or the `NEWACTION` id (`Items|browse`). Builder methods: `.query({…})`, `.params({…})`, `.user(session)`, `.config({…})` — they supply what a route would otherwise supply.
 
+### Calling a protected action without a request: `User`
+
+An action with `user: true`, `sa: true` or `permissions` checks `$.user`. `ACTION()` called outside a request (a `runtime.js` script, a cron job, a worker, a definition) has no session, so such an action ends with the error `401` unless the caller supplies an identity with `.user()`.
+
+`User` is a global class for exactly that: a temporary identity made in code. It copies the given properties and nothing more, so the object has the shape the session has ([section 11](11-auth.md)).
+
+```js
+// An identity for the code itself: "sa" passes "user", "sa" and "permissions" checks of every action
+var ai = new User({ id: 'ai', name: 'AI', sa: true });
+
+ACTION('Orders/remove').params({ id: id }).user(ai).callback(function(err, response) {
+	// err is filled when the action failed, e.g. 401 without .user()
+});
+
+// With limited rights: only what the caller needs
+var importer = new User({ id: 'import', name: 'Import', permissions: ['orders', 'orders_create'] });
+var response = await ACTION('Orders/create', model).user(importer).promise();
+```
+
+- `sa: true` (or `su: true`) lets the identity through `user`, `sa` and `permissions`. Without it, `permissions` is compared with the permissions of the action.
+- `sa` does **not** pass a filter written in the query. An action that reads `.where('userid', $.user.id)` looks for rows of the user `ai` and finds none. To work with the data of a real user, give the identity that user's `id`.
+- Use a fixed, recognizable `id` and `name` (`ai`, `import`, `cron`). They end up wherever the action stores `$.user.id` / `$.user.name`: audit logs, `createdby`, notifications.
+- Inside an action keep forwarding the real session (`.user($.user)`). `new User({ sa: true })` there would give every caller the rights of an administrator.
+- The class needs `total5` 0.0.20 or newer.
+
+This is how one-off code calls a secured internal action in a running application; see `runtime.js` in [section 3](03-running.md).
+
 ### Internal actions
 
-`route: '+API ?'` registers the action for signed-in users only. In an app without an `AUTH()` definition nobody can call it from outside → a safe "internal" action that is still callable through `ACTION()`. An action with no `route` and no `ROUTE()` is internal by definition.
+`route: '+API ?'` registers the action for signed-in users only. In an app without an `AUTH()` definition nobody can call it from outside → a safe "internal" action that is still callable through `ACTION()`. An action with no `route` and no `ROUTE()` is internal by definition. Code calls it with an identity made by `new User()` (above).
 
 ### Reusable preconditions
 
